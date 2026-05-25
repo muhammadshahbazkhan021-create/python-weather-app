@@ -81,20 +81,20 @@ def main() -> None:
         except requests.exceptions.HTTPError as e:
             status = e.response.status_code
             if status == 401:
-                print("❌  Invalid API key. Check your key at openweathermap.org.")
+                print("  Invalid API key. Check your key at openweathermap.org.")
             elif status == 404:
-                print(f"❌  City '{city}' not found. Try 'City,CountryCode', e.g. 'Karachi,PK'.")
+                print(f"  City '{city}' not found. Try 'City,CountryCode', e.g. 'Karachi,PK'.")
             else:
-                print(f"❌  HTTP error {status}: {e}")
+                print(f"  HTTP error {status}: {e}")
 
         except requests.exceptions.ConnectionError:
-            print("❌  No internet connection. Please check your network.")
+            print("  No internet connection. Please check your network.")
 
         except requests.exceptions.Timeout:
-            print("❌  Request timed out. Try again later.")
+            print("  Request timed out. Try again later.")
 
         except KeyError as e:
-            print(f"❌  Unexpected response format — missing key: {e}")
+            print(f"  Unexpected response format — missing key: {e}")
 
 
 if __name__ == "__main__":
