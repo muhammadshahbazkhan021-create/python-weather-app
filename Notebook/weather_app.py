@@ -1,9 +1,10 @@
 
 import os
 import requests
-
+from dotenv import load_dotenv
+load_dotenv()
 #                Configuration 
-API_KEY = "2b474d84f9d2198717c45b3de9c7dc0c"
+API_KEY = os.getenv("API_KEY")
 BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 #                Core functions 
